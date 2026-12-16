@@ -1,0 +1,93 @@
+<odoo>
+    <record id="view_cours_list" model="ir.ui.view">
+        <field name="name">ensiasd.cours.list</field>
+        <field name="model">ensiasd.cours</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="module_id"/>
+                <field name="filiere_id"/>
+                <field name="prof_nom"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cours_form" model="ir.ui.view">
+        <field name="name">ensiasd.cours.form</field>
+        <field name="model">ensiasd.cours</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_resumer" type="object" string="Générer le résumé IA"
+                            class="btn-primary" groups="ensiasd_scolarite.group_etudiant"
+                            invisible="state not in ('importe', 'erreur') or resume"/>
+                    <button name="action_resumer" type="object" string="Régénérer le résumé"
+                            groups="ensiasd_scolarite.group_etudiant"
+                            invisible="not resume or state in ('demande', 'en_cours')"/>
+                    <button name="action_pdf" type="object" string="Télécharger le PDF"
+                            groups="ensiasd_scolarite.group_etudiant"
+                            invisible="not resume"/>
+                    <button name="action_extraire" type="object" string="Relire le fichier"
+                            invisible="not fichier"
+                            groups="ensiasd_scolarite.group_professeur"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="module_id"/>
+                            <field name="filiere_id"/>
+                        </group>
+                        <group>
+                            <field name="prof_nom"/>
+                            <field name="prof_id" invisible="1"/>
+                            <field name="fichier" filename="filename"/>
+                            <field name="filename" invisible="1"/>
+                        </group>
+                    </group>
+                    <!-- Le résumé IA est affiché aux étudiants, qui le demandent avec le bouton -->
+                    <group string="Résumé du cours" invisible="not resume"
+                           groups="ensiasd_scolarite.group_etudiant">
+                        <field name="resume" nolabel="1"/>
+                    </group>
+                    <group name="info_resume" invisible="state != 'resume'"
+                           groups="ensiasd_scolarite.group_professeur,ensiasd_scolarite.group_admin_scolarite">
+                        <p class="text-muted">Un résumé a été généré à la demande d'un étudiant de la filière.</p>
+                    </group>
+                    <group name="info_attente" invisible="state not in ('demande', 'en_cours')">
+                        <div class="text-muted">Résumé en cours de génération <field name="progression" class="oe_inline"/> : il s'affiche automatiquement dès qu'il est prêt.</div>
+                    </group>
+                    <group string="Erreur" invisible="not erreur">
+                        <field name="erreur" nolabel="1"/>
+                    </group>
+                    <notebook groups="ensiasd_scolarite.group_professeur,ensiasd_scolarite.group_admin_scolarite">
+                        <page string="Texte extrait">
+                            <field name="texte"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cours_search" model="ir.ui.view">
+        <field name="name">ensiasd.cours.search</field>
+        <field name="model">ensiasd.cours</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="module_id"/>
+                <filter name="g_module" string="Module" context="{'group_by': 'module_id'}"/>
+                <filter name="g_filiere" string="Filière" context="{'group_by': 'filiere_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cours" model="ir.actions.act_window">
+        <field name="name">Cours</field>
+        <field name="res_model">ensiasd.cours</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

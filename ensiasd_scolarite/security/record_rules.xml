@@ -1,0 +1,13 @@
+<odoo>
+    <!-- Un professeur voit uniquement les modules qui lui sont affectés -->
+    <record id="rule_module_professeur" model="ir.rule">
+        <field name="name">Professeur : modules affectés uniquement</field>
+        <field name="model_id" ref="model_ensiasd_module"/>
+        <field name="groups" eval="[(4, ref('ensiasd_scolarite.group_professeur'))]"/>
+        <field name="domain_force">[('prof_user_ids', 'in', [user.id])]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

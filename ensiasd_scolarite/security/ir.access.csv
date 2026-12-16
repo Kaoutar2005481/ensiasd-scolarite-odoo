@@ -1,0 +1,41 @@
+id,name,model_id,group_id/id,operation,domain
+acc_filiere_admin_c,filiere admin creer,ensiasd.filiere,ensiasd_scolarite.group_admin_scolarite,c,
+acc_filiere_admin_r,filiere admin lire,ensiasd.filiere,ensiasd_scolarite.group_admin_scolarite,r,
+acc_filiere_admin_u,filiere admin modifier,ensiasd.filiere,ensiasd_scolarite.group_admin_scolarite,u,
+acc_filiere_admin_d,filiere admin supprimer,ensiasd.filiere,ensiasd_scolarite.group_admin_scolarite,d,
+acc_filiere_prof_r,filiere prof lire,ensiasd.filiere,ensiasd_scolarite.group_professeur,r,
+acc_filiere_etu_r,filiere etu lire,ensiasd.filiere,ensiasd_scolarite.group_etudiant,r,"[('etudiant_ids.user_id', '=', user.id)]"
+acc_module_admin_c,module admin creer,ensiasd.module,ensiasd_scolarite.group_admin_scolarite,c,
+acc_module_admin_r,module admin lire,ensiasd.module,ensiasd_scolarite.group_admin_scolarite,r,
+acc_module_admin_u,module admin modifier,ensiasd.module,ensiasd_scolarite.group_admin_scolarite,u,
+acc_module_admin_d,module admin supprimer,ensiasd.module,ensiasd_scolarite.group_admin_scolarite,d,
+acc_module_prof_r,module prof lire,ensiasd.module,ensiasd_scolarite.group_professeur,r,"[('prof_user_ids', 'in', [user.id])]"
+acc_module_etu_r,module etu lire,ensiasd.module,ensiasd_scolarite.group_etudiant,r,"[('filiere_id.etudiant_ids.user_id', '=', user.id)]"
+acc_etudiant_admin_c,etudiant admin creer,ensiasd.etudiant,ensiasd_scolarite.group_admin_scolarite,c,
+acc_etudiant_admin_r,etudiant admin lire,ensiasd.etudiant,ensiasd_scolarite.group_admin_scolarite,r,
+acc_etudiant_admin_u,etudiant admin modifier,ensiasd.etudiant,ensiasd_scolarite.group_admin_scolarite,u,
+acc_etudiant_admin_d,etudiant admin supprimer,ensiasd.etudiant,ensiasd_scolarite.group_admin_scolarite,d,
+acc_etudiant_prof_r,etudiant prof lire,ensiasd.etudiant,ensiasd_scolarite.group_professeur,r,"[('filiere_id.module_ids', 'any', [('prof_user_ids', 'in', [user.id])])]"
+acc_etudiant_etu_r,etudiant etu lire,ensiasd.etudiant,ensiasd_scolarite.group_etudiant,r,"[('user_id', '=', user.id)]"
+acc_seance_admin_c,seance admin creer,ensiasd.seance,ensiasd_scolarite.group_admin_scolarite,c,
+acc_seance_admin_r,seance admin lire,ensiasd.seance,ensiasd_scolarite.group_admin_scolarite,r,
+acc_seance_admin_u,seance admin modifier,ensiasd.seance,ensiasd_scolarite.group_admin_scolarite,u,
+acc_seance_admin_d,seance admin supprimer,ensiasd.seance,ensiasd_scolarite.group_admin_scolarite,d,
+acc_seance_prof_r,seance prof lire,ensiasd.seance,ensiasd_scolarite.group_professeur,r,"[('prof_id.user_id', '=', user.id)]"
+acc_seance_etu_r,seance etu lire,ensiasd.seance,ensiasd_scolarite.group_etudiant,r,"[('module_id.filiere_id.etudiant_ids.user_id', '=', user.id)]"
+acc_evaluation_admin_c,evaluation admin creer,ensiasd.evaluation,ensiasd_scolarite.group_admin_scolarite,c,
+acc_evaluation_admin_r,evaluation admin lire,ensiasd.evaluation,ensiasd_scolarite.group_admin_scolarite,r,
+acc_evaluation_admin_u,evaluation admin modifier,ensiasd.evaluation,ensiasd_scolarite.group_admin_scolarite,u,
+acc_evaluation_admin_d,evaluation admin supprimer,ensiasd.evaluation,ensiasd_scolarite.group_admin_scolarite,d,
+acc_evaluation_prof_r,evaluation prof lire,ensiasd.evaluation,ensiasd_scolarite.group_professeur,r,"['|', ('surveillant_ids.user_id', '=', user.id), ('module_id.prof_ids.user_id', '=', user.id)]"
+acc_evaluation_etu_r,evaluation etu lire,ensiasd.evaluation,ensiasd_scolarite.group_etudiant,r,"[('module_id.filiere_id.etudiant_ids.user_id', '=', user.id)]"
+acc_note_admin_r,note admin lire,ensiasd.note,ensiasd_scolarite.group_admin_scolarite,r,
+acc_note_prof_c,note prof creer,ensiasd.note,ensiasd_scolarite.group_professeur,c,
+acc_note_prof_r,note prof lire,ensiasd.note,ensiasd_scolarite.group_professeur,r,
+acc_note_prof_u,note prof modifier,ensiasd.note,ensiasd_scolarite.group_professeur,u,
+acc_note_etu_r,note etu lire,ensiasd.note,ensiasd_scolarite.group_etudiant,r,"[('etudiant_id.user_id', '=', user.id)]"
+acc_cours_admin_r,cours admin lire,ensiasd.cours,ensiasd_scolarite.group_admin_scolarite,r,
+acc_cours_prof_c,cours prof creer,ensiasd.cours,ensiasd_scolarite.group_professeur,c,
+acc_cours_prof_r,cours prof lire,ensiasd.cours,ensiasd_scolarite.group_professeur,r,"[('prof_id.user_id', '=', user.id)]"
+acc_cours_prof_u,cours prof modifier,ensiasd.cours,ensiasd_scolarite.group_professeur,u,
+acc_cours_etu_r,cours etu lire,ensiasd.cours,ensiasd_scolarite.group_etudiant,r,"[('module_id.filiere_id.etudiant_ids.user_id', '=', user.id)]"

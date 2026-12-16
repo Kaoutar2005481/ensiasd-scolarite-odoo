@@ -1,0 +1,116 @@
+<odoo>
+    <!-- Filière -->
+    <record id="view_filiere_list" model="ir.ui.view">
+        <field name="name">ensiasd.filiere.list</field><field name="model">ensiasd.filiere</field>
+        <field name="arch" type="xml"><list><field name="code"/><field name="name"/></list></field>
+    </record>
+    <record id="view_filiere_form" model="ir.ui.view">
+        <field name="name">ensiasd.filiere.form</field><field name="model">ensiasd.filiere</field>
+        <field name="arch" type="xml"><form><sheet>
+            <group><field name="code"/><field name="name"/></group>
+            <notebook><page string="Modules"><field name="module_ids"/></page>
+            <page string="Étudiants"><field name="etudiant_ids"/></page></notebook>
+        </sheet></form></field>
+    </record>
+    <record id="action_filiere" model="ir.actions.act_window">
+        <field name="name">Filières</field><field name="res_model">ensiasd.filiere</field><field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Module -->
+    <record id="view_module_list" model="ir.ui.view">
+        <field name="name">ensiasd.module.list</field><field name="model">ensiasd.module</field>
+        <field name="arch" type="xml"><list><field name="code"/><field name="name"/><field name="filiere_id"/>
+            <field name="semestre"/><field name="volume_horaire"/><field name="coefficient"/></list></field>
+    </record>
+    <record id="view_module_form" model="ir.ui.view">
+        <field name="name">ensiasd.module.form</field><field name="model">ensiasd.module</field>
+        <field name="arch" type="xml"><form><sheet><group>
+            <field name="code"/><field name="name"/><field name="filiere_id"/><field name="semestre"/>
+            <field name="volume_horaire"/><field name="coefficient"/><field name="prof_ids" widget="many2many_tags"/>
+        </group></sheet></form></field>
+    </record>
+    <record id="action_module" model="ir.actions.act_window">
+        <field name="name">Modules</field><field name="res_model">ensiasd.module</field><field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Étudiant -->
+    <record id="view_etudiant_list" model="ir.ui.view">
+        <field name="name">ensiasd.etudiant.list</field><field name="model">ensiasd.etudiant</field>
+        <field name="arch" type="xml"><list><field name="cne"/><field name="name"/><field name="email"/>
+            <field name="phone"/><field name="filiere_id"/></list></field>
+    </record>
+    <record id="view_etudiant_form" model="ir.ui.view">
+        <field name="name">ensiasd.etudiant.form</field><field name="model">ensiasd.etudiant</field>
+        <field name="arch" type="xml"><form><sheet>
+            <group><group><field name="nom"/><field name="prenom"/><field name="cne"/><field name="date_naissance"/></group>
+            <group><field name="email"/><field name="phone"/><field name="filiere_id"/><field name="user_id"/><field name="partner_id"/></group></group>
+            <notebook><page string="Notes"><field name="note_ids"/></page>
+            </notebook>
+        </sheet><chatter/></form></field>
+    </record>
+    <record id="view_etudiant_search" model="ir.ui.view">
+        <field name="name">ensiasd.etudiant.search</field><field name="model">ensiasd.etudiant</field>
+        <field name="arch" type="xml"><search><field name="name"/><field name="cne"/>
+            <filter name="g_filiere" string="Filière" context="{'group_by': 'filiere_id'}"/></search></field>
+    </record>
+    <record id="action_etudiant" model="ir.actions.act_window">
+        <field name="name">Étudiants</field><field name="res_model">ensiasd.etudiant</field><field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Séance -->
+    <record id="view_seance_list" model="ir.ui.view">
+        <field name="name">ensiasd.seance.list</field><field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml"><list><field name="jour"/><field name="heure_debut" widget="float_time"/>
+            <field name="heure_fin" widget="float_time"/><field name="module_id"/><field name="type"/>
+            <field name="prof_id"/><field name="salle"/></list></field>
+    </record>
+    <record id="view_seance_form" model="ir.ui.view">
+        <field name="name">ensiasd.seance.form</field><field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml"><form><sheet><group>
+            <field name="jour"/><field name="heure_debut" widget="float_time"/><field name="heure_fin" widget="float_time"/>
+            <field name="module_id"/><field name="type"/><field name="groupe"/><field name="prof_id"/><field name="salle"/>
+        </group></sheet></form></field>
+    </record>
+    <record id="action_seance" model="ir.actions.act_window">
+        <field name="name">Emploi du temps</field><field name="res_model">ensiasd.seance</field><field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Évaluation -->
+    <record id="view_evaluation_list" model="ir.ui.view">
+        <field name="name">ensiasd.evaluation.list</field><field name="model">ensiasd.evaluation</field>
+        <field name="arch" type="xml"><list><field name="type"/><field name="module_id"/><field name="filiere_id"/>
+            <field name="date"/><field name="heure_debut" widget="float_time"/><field name="salle"/>
+            <field name="surveillant_ids" widget="many2many_tags"/></list></field>
+    </record>
+    <record id="view_evaluation_form" model="ir.ui.view">
+        <field name="name">ensiasd.evaluation.form</field><field name="model">ensiasd.evaluation</field>
+        <field name="arch" type="xml"><form>
+            <header><button name="action_creer_evenement" type="object" string="Mettre à jour le calendrier" class="btn-primary"
+                    groups="ensiasd_scolarite.group_admin_scolarite"/></header>
+            <sheet><group>
+            <field name="type"/><field name="libelle"/><field name="module_id"/><field name="date"/>
+            <field name="heure_debut" widget="float_time"/><field name="heure_fin" widget="float_time"/>
+            <field name="salle"/><field name="surveillant_ids" widget="many2many_tags"/><field name="event_id"/>
+        </group></sheet></form></field>
+    </record>
+    <record id="action_controle" model="ir.actions.act_window">
+        <field name="name">Contrôles</field><field name="res_model">ensiasd.evaluation</field>
+        <field name="view_mode">list,form</field><field name="domain">[('type','=','controle')]</field>
+        <field name="context">{'default_type': 'controle'}</field>
+    </record>
+    <record id="action_examen" model="ir.actions.act_window">
+        <field name="name">Examens</field><field name="res_model">ensiasd.evaluation</field>
+        <field name="view_mode">list,form</field><field name="domain">[('type','=','examen')]</field>
+        <field name="context">{'default_type': 'examen'}</field>
+    </record>
+
+    <!-- Note -->
+    <record id="view_note_list" model="ir.ui.view">
+        <field name="name">ensiasd.note.list</field><field name="model">ensiasd.note</field>
+        <field name="arch" type="xml"><list editable="bottom"><field name="etudiant_id"/><field name="module_id"/>
+            <field name="note_controle"/><field name="note_examen"/><field name="note_finale"/><field name="resultat"/></list></field>
+    </record>
+    <record id="action_note" model="ir.actions.act_window">
+        <field name="name">Notes</field><field name="res_model">ensiasd.note</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>

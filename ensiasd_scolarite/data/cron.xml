@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Génère en arrière-plan les résumés des cours déposés (le professeur n'attend plus) -->
+    <record id="cron_resume_ia" model="ir.cron">
+        <field name="name">ENSIASD : générer les résumés de cours en attente</field>
+        <field name="model_id" ref="model_ensiasd_cours"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_resumer()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

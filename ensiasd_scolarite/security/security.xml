@@ -1,0 +1,14 @@
+<odoo>
+    <record id="group_admin_scolarite" model="res.groups">
+        <field name="name">ENSIASD / Administration scolarité</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_professeur" model="res.groups">
+        <field name="name">ENSIASD / Professeur</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_etudiant" model="res.groups">
+        <field name="name">ENSIASD / Étudiant</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>

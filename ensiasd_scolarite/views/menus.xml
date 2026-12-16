@@ -1,0 +1,20 @@
+<odoo>
+    <!-- Menus visibles selon le rôle : Admin = tout ; Professeur = enseignement ; Étudiant = consultation -->
+    <menuitem id="menu_root" name="Scolarité" sequence="10"/>
+    <menuitem id="menu_ped" name="Pédagogie" parent="menu_root" sequence="10"/>
+    <menuitem id="menu_filiere" name="Filières" parent="menu_ped" action="action_filiere" sequence="1"
+              groups="ensiasd_scolarite.group_admin_scolarite"/>
+    <menuitem id="menu_module" name="Modules" parent="menu_ped" action="action_module" sequence="2"
+              groups="ensiasd_scolarite.group_admin_scolarite,ensiasd_scolarite.group_professeur"/>
+    <menuitem id="menu_cours" name="Cours" parent="menu_ped" action="action_cours" sequence="3"
+              groups="ensiasd_scolarite.group_admin_scolarite,ensiasd_scolarite.group_professeur,ensiasd_scolarite.group_etudiant"/>
+    <menuitem id="menu_etudiant" name="Étudiants" parent="menu_root" action="action_etudiant" sequence="20"
+              groups="ensiasd_scolarite.group_admin_scolarite,ensiasd_scolarite.group_professeur"/>
+    <menuitem id="menu_seance" name="Emploi du temps" parent="menu_root" action="action_seance" sequence="30"
+              groups="ensiasd_scolarite.group_admin_scolarite,ensiasd_scolarite.group_professeur,ensiasd_scolarite.group_etudiant"/>
+    <menuitem id="menu_eval" name="Évaluations" parent="menu_root" sequence="40" groups="ensiasd_scolarite.group_admin_scolarite,ensiasd_scolarite.group_professeur,ensiasd_scolarite.group_etudiant"/>
+    <menuitem id="menu_controle" name="Contrôles" parent="menu_eval" action="action_controle" sequence="1"/>
+    <menuitem id="menu_examen" name="Examens" parent="menu_eval" action="action_examen" sequence="2"/>
+    <menuitem id="menu_note" name="Notes" parent="menu_root" action="action_note" sequence="50"
+              groups="ensiasd_scolarite.group_admin_scolarite,ensiasd_scolarite.group_professeur,ensiasd_scolarite.group_etudiant"/>
+</odoo>
